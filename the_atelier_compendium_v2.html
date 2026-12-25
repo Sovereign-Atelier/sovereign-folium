@@ -1,0 +1,743 @@
+<!doctype html>
+<!--
+  THE ATELIER COMPENDIUM · Folio IV
+  ─────────────────────────────────────────────────────────────
+  You pulled the drawer nobody pulls out. Welcome to the underside.
+  One file. Zero dependencies. Nothing fetched, nothing tracked.
+
+  The five doctrines are not slogans here; they are enforced:
+    01 Private integrity  — this source is the back of the drawer. It is sanded.
+    02 No cosmetic alibis — every surface is honest CSS; every number is measured, not asserted.
+    03 Intelligent yield  — the layout is cut on the bias: fluid type, proportional margins, no violent snaps.
+    04 Sovereign silence  — no pop-ups, no layout shift, no autoplay. Sound only when struck.
+    05 Linear transition  — motion enters on a clothoid approximation: cubic-bezier(.22, 1, .36, 1).
+
+  Chimes: D-major pentatonic (D4 · E4 · F#4 · A4 · B4), synthesised on demand in WebAudio.
+  The coda at the end of the treatise strikes all five in unison.
+  Keys: 1–6 essays · N theme · P print · +/− type · 0 reset.
+  The thread in the left margin is a basting seam. It stitches itself as you read.
+-->
+<html lang="en" data-theme="vellum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Atelier Compendium — Essays on Craft, Velocity &amp; Stillness</title>
+<meta name="description" content="Five field notes and one closing treatise on craft, velocity and stillness. A single-file folio: zero dependencies, hand-set, measured — not estimated.">
+<meta property="og:title" content="The Atelier Compendium">
+<meta property="og:description" content="Notes on the unseen seam, the scraped casting, and the nerve to go slowly.">
+<meta property="og:type" content="article">
+<meta id="metaTheme" name="theme-color" content="#f4efe4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%239e3b22'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='28'%20font-weight='700'%20text-anchor='middle'%20fill='%23f4efe4'%3EIV%3C/text%3E%3C/svg%3E">
+<script>
+/* Boot: apply persisted theme and type size before first paint. No flash, no shift. */
+(function () {
+  var d = document.documentElement;
+  d.className += ' js';
+  var t = 'vellum';
+  try {
+    t = localStorage.getItem('atelier.theme');
+    if (t !== 'sumi' && t !== 'vellum') {
+      t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sumi' : 'vellum';
+    }
+    var s = parseFloat(localStorage.getItem('atelier.type'));
+    if (s >= 87.5 && s <= 125) d.style.fontSize = s + '%';
+  } catch (e) { t = 'vellum'; }
+  d.setAttribute('data-theme', t);
+  var m = document.getElementById('metaTheme');
+  if (m) m.setAttribute('content', t === 'sumi' ? '#161310' : '#f4efe4');
+})();
+</script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   1 · TOKENS — two papers, one ink, one seal. Nothing else.
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --paper:   #f4efe4;
+  --paper-2: #ece5d3;
+  --ink:     #211d16;
+  --ink-2:   #5c5546;
+  --seal:    #9e3b22;
+  --line:    #d9d0bb;
+  --line-2:  #c3b89e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Clothoid approximation: curvature eases in, nothing snaps, nothing bounces. */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --progress: 0;
+}
+[data-theme="sumi"] {
+  color-scheme: dark;
+  --paper:   #161310;
+  --paper-2: #1e1a15;
+  --ink:     #e9e1cf;
+  --ink-2:   #a89e8a;
+  --seal:    #d4694a;
+  --line:    #332d24;
+  --line-2:  #4a4234;
+}
+
+/* ═══ 2 · BASE ═══ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(1100px 700px at 50% -8%, var(--paper-2), var(--paper)) fixed, var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, .95rem + .35vw, 1.22rem);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .5s var(--ease), color .5s var(--ease);
+}
+::selection { background: var(--seal); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a, button { transition: color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease); }
+.wrap { width: min(92vw, 46rem); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+.js-only { display: none; }
+.js .js-only { display: inline-flex; }
+.print-only { display: none; }
+.skip {
+  position: fixed; top: .6rem; left: .6rem; z-index: 100;
+  padding: .5em 1em; background: var(--seal); color: var(--paper);
+  font: 600 .8rem var(--sans); letter-spacing: .08em; text-decoration: none;
+  transform: translateY(-300%);
+}
+.skip:focus { transform: none; }
+
+/* ═══ 3 · THE BASTING SEAM — reading progress, drawn as couture ═══ */
+.seam { position: fixed; top: 0; bottom: 0; left: max(1.1rem, calc(50% - 30rem)); width: 2px; display: none; pointer-events: none; }
+.seam::before { /* the basting: a loose dashed thread, waiting */
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, var(--line-2) 0 6px, transparent 6px 13px);
+  opacity: .55;
+}
+.seam-fill { /* the permanent stitch, laid as you read */
+  position: absolute; inset: 0; background: var(--seal);
+  transform-origin: top; transform: scaleY(var(--progress));
+}
+.seam-needle {
+  position: absolute; left: 50%; top: calc(var(--progress) * 100%);
+  width: 7px; height: 7px; margin: -3px; border-radius: 50%;
+  background: var(--seal); box-shadow: 0 0 0 3px var(--paper);
+}
+@media (min-width: 1100px) { .seam { display: block; } }
+
+/* ═══ 4 · THE BAR ═══ */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.bar::after { /* progress for narrow screens, where the seam is folded away */
+  content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+  background: var(--seal); transform-origin: left; transform: scaleX(var(--progress));
+}
+@media (min-width: 1100px) { .bar::after { display: none; } }
+.bar-in {
+  width: min(96vw, 64rem); margin-inline: auto;
+  display: flex; align-items: center; gap: .8rem; padding: .55rem 0;
+}
+.mark {
+  display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none;
+  background: var(--seal); color: var(--paper); text-decoration: none;
+  font: 700 .95rem var(--serif); letter-spacing: .02em;
+}
+.mark:hover { background: var(--ink); }
+.bar-title { font-size: .95rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.bar-now {
+  font: 500 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-2); margin-left: .6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.controls { margin-left: auto; gap: .4rem; align-items: center; }
+.js .controls { display: flex; }
+.controls button {
+  padding: .42em .7em; border: 1px solid var(--line-2);
+  font: 600 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.controls button:hover:not(:disabled) { border-color: var(--seal); color: var(--seal); }
+.controls button:disabled { opacity: .35; cursor: default; }
+.abbr { display: none; }
+@media (max-width: 900px) { .bar-now { display: none; } }
+@media (max-width: 680px) { .full { display: none; } .abbr { display: inline; } }
+@media (max-width: 560px) { .bar-title { display: none; } }
+
+/* ═══ 5 · MASTHEAD — a title page, not a hero ═══ */
+.masthead { padding: clamp(4rem, 11vh, 7.5rem) 0 3rem; text-align: center; scroll-margin-top: 5rem; }
+.folio-line {
+  font: 600 .72rem var(--sans); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ink-2); margin: 0 0 2.2rem;
+}
+.masthead .mark { width: 3rem; height: 3rem; font-size: 1.3rem; margin-bottom: 1.8rem; }
+h1 {
+  margin: 0 0 1.4rem; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.3rem);
+  font-weight: 700; line-height: 1.05; letter-spacing: -.015em;
+}
+.subtitle { font-size: 1.12rem; font-style: italic; color: var(--ink-2); margin: 0 auto 2.4rem; max-width: 34rem; }
+.lede { text-align: left; margin: 0; }
+.lede::after {
+  content: ''; display: block; width: 4rem; border-top: 2px solid var(--seal); margin: 3rem auto 0;
+}
+
+/* ═══ 6 · THE INDEX — dot leaders, true minutes ═══ */
+.index { margin: 3.5rem 0 1rem; }
+.index-title, .fact h3 {
+  font: 600 .7rem var(--sans); letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ink-2); margin: 0 0 1.1rem;
+}
+.index ol { list-style: none; margin: 0; padding: 0; }
+.index li { margin: .55rem 0; }
+.index li.part-break { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.index a { display: flex; align-items: baseline; gap: .7rem; text-decoration: none; }
+.index .n { font: 700 .78rem var(--sans); letter-spacing: .06em; color: var(--seal); min-width: 1.6em; }
+.index .t { font-size: 1.02rem; }
+.index .leader { flex: 1; border-bottom: 1px dotted var(--line-2); transform: translateY(-.3em); }
+.index .min { font: 500 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.index a:hover .t, .index a[aria-current] .t { color: var(--seal); }
+.index a:hover .leader, .index a[aria-current] .leader { border-bottom-style: solid; border-color: var(--seal); }
+.mass { font: 500 .78rem var(--sans); letter-spacing: .06em; color: var(--ink-2); margin: 1.6rem 0 0; }
+
+/* ═══ 7 · PARTS & STITCHES ═══ */
+.part { display: flex; align-items: center; gap: 1.3rem; margin: 6rem 0 .8rem; scroll-margin-top: 5rem; }
+.part::before, .part::after { content: ''; flex: 1; border-top: 1px solid var(--line-2); }
+.part h2 { font: 600 .82rem var(--sans); letter-spacing: .3em; text-transform: uppercase; margin: 0; text-align: center; }
+.part h2 span { color: var(--ink-2); }
+.part-sub { text-align: center; font-style: italic; color: var(--ink-2); margin: 0 0 1rem; font-size: .98rem; }
+.stitch { text-align: center; color: var(--line-2); font-size: .85rem; margin: 4.2rem 0; user-select: none; }
+
+/* ═══ 8 · ESSAYS ═══ */
+.essay { margin: 3.8rem 0; scroll-margin-top: 5rem; }
+.kicker { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.1rem; }
+.chip {
+  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; flex: none;
+  background: var(--seal); color: var(--paper);
+  font: 700 .78rem var(--sans); letter-spacing: .04em;
+}
+.k-label, .k-meta {
+  font: 600 .7rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2);
+}
+.k-meta { margin-left: auto; text-align: right; }
+.essay h2 {
+  margin: 0 0 1.7rem; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 700; line-height: 1.12; letter-spacing: -.015em;
+}
+.prose p { margin: 0 0 1.35em; }
+.prose p:last-child { margin-bottom: 0; }
+.cap::first-letter {
+  float: left; font-size: 3.55em; line-height: .8; padding: .06em .14em 0 0;
+  color: var(--seal); font-weight: 700;
+}
+.essay-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.2rem; }
+.doctrine {
+  display: inline-block; margin: 0; padding: .5em .85em;
+  border: 1.5px solid var(--seal); color: var(--seal);
+  font: 700 .66rem var(--sans); letter-spacing: .22em; text-transform: uppercase;
+  transform: rotate(-1.2deg); /* a stamp is set by hand; hands are not jigs */
+}
+.doctrine span { opacity: .6; margin-right: .7em; font-weight: 600; }
+.chime {
+  position: relative; padding: .55em 1em; border: 1px solid var(--line-2);
+  font: 600 .7rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+}
+.chime:hover { border-color: var(--seal); color: var(--seal); }
+.chime::after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--seal); opacity: 0; pointer-events: none; }
+.chime.rung::after { animation: ring .7s var(--ease); }
+@keyframes ring { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+
+/* ═══ 9 · TREATISE ═══ */
+.treatise h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); }
+.treatise .standfirst { font-style: italic; color: var(--ink-2); font-size: 1.08rem; margin: -.6rem 0 2.2rem; }
+.movements {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.6rem;
+  border-block: 1px solid var(--line); padding: .95rem 0; margin: 0 0 3rem;
+}
+.movements a {
+  font: 600 .7rem var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-2); text-decoration: none;
+}
+.movements a:hover { color: var(--seal); }
+.movements .rn { color: var(--seal); margin-right: .45em; }
+.movement { margin: 3rem 0; scroll-margin-top: 5rem; }
+.movement h3 { font-size: 1.4rem; font-weight: 700; margin: 0 0 1.2rem; letter-spacing: -.01em; }
+.mov-n { color: var(--seal); margin-right: .55rem; }
+.quote { margin: 2.8rem auto; text-align: center; max-width: 30rem; }
+.quote blockquote { margin: 0 0 .9rem; font-size: 1.35rem; font-style: italic; line-height: 1.45; }
+.quote figcaption { font: 600 .7rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.coda-note { font: 500 .78rem var(--sans); letter-spacing: .05em; color: var(--ink-2); margin: 1rem 0 0; }
+
+/* ═══ 10 · COLOPHON ═══ */
+.colophon { border-top: 1px solid var(--line); margin-top: 6rem; padding: 3.5rem 0 5rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.2rem; }
+.fact p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--ink-2); }
+.fact p strong { color: var(--ink); font-weight: 600; }
+.zero-line {
+  text-align: center; font: 600 .7rem var(--sans); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ink-2); margin: 3.5rem 0 0; line-height: 2.2;
+}
+.return { display: block; text-align: center; margin-top: 1.4rem; font: 600 .72rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--seal); text-decoration: none; }
+.return:hover { color: var(--ink); }
+
+/* ═══ 11 · MOTION — reveals enter on the clothoid, once ═══ */
+.js .reveal { opacity: 0; transform: translateY(16px); }
+.js .reveal.in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ═══ 12 · PRINT FOLIO — paper is a first-class output ═══ */
+@media print {
+  :root { --paper: #fff; --paper-2: #fff; --ink: #111; --ink-2: #444; --seal: #111; --line: #999; --line-2: #bbb; }
+  body { background: #fff; font-size: 11pt; line-height: 1.55; }
+  .bar, .seam, .skip, .js-only, .controls, .chime { display: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .wrap { width: auto; }
+  .masthead { padding-top: 0; }
+  a { text-decoration: none; }
+  .essay { break-inside: avoid; page-break-inside: avoid; margin: 2.2rem 0; }
+  .treatise { break-before: page; }
+  .movement { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .print-only { display: block; text-align: center; font: 500 8pt var(--sans); letter-spacing: .15em; text-transform: uppercase; color: #666; margin-top: 3rem; }
+  @page { margin: 2cm; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#essay-1">Skip to the essays</a>
+<div class="seam" aria-hidden="true"><i class="seam-fill"></i><i class="seam-needle"></i></div>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#top" title="Return to the masthead">IV</a>
+    <span class="bar-title">The Atelier Compendium</span>
+    <span class="bar-now" id="barNow" aria-hidden="true"></span>
+    <div class="controls js-only">
+      <button id="typeDown" title="Smaller type (−)" aria-label="Decrease text size">A−</button>
+      <button id="typeUp" title="Larger type (+)" aria-label="Increase text size">A+</button>
+      <button id="themeToggle" title="Toggle night vellum (N)" aria-pressed="false">
+        <span class="full">Night Vellum</span><span class="abbr">Night</span>
+      </button>
+      <button id="printBtn" title="Print folio (P)">
+        <span class="full">Print Folio</span><span class="abbr">Print</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <header class="masthead" id="masthead">
+    <p class="folio-line">Folio IV · Five Short Monologues &amp; One Closing Treatise</p>
+    <span class="mark" aria-hidden="true">IV</span>
+    <h1>The Atelier Compendium</h1>
+    <p class="subtitle">Notes on the <em>unseen seam</em>, the <em>scraped casting</em>, and the nerve to go slowly.</p>
+    <p class="lede">We live in an era that worships velocity while confusing noise for momentum. Yet the objects that endure across centuries—a wooden temple joined without a single iron nail, a coat whose horsehair canvas is basted by hand, a grand tourer whose radiator shell is milled from solid German silver—all share a quiet conspiracy. Here are five brief field notes from the workbench, followed by a longer meditation on what happens when engineering refuses to hurry.</p>
+  </header>
+
+  <nav class="index" aria-label="Index">
+    <h2 class="index-title">The Index</h2>
+    <ol>
+      <li><a href="#essay-1"><span class="n">01</span><span class="t">The Drawer Nobody Pulls Out</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="essay-1">1 min</span></a></li>
+      <li><a href="#essay-2"><span class="n">02</span><span class="t">Why Ettore Refused to Paint Aluminum</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="essay-2">1 min</span></a></li>
+      <li><a href="#essay-3"><span class="n">03</span><span class="t">The Tyranny of the Straight Grain</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="essay-3">1 min</span></a></li>
+      <li><a href="#essay-4"><span class="n">04</span><span class="t">A Coin on the Radiator at Idle</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="essay-4">1 min</span></a></li>
+      <li><a href="#essay-5"><span class="n">05</span><span class="t">On Being Light on Your Feet</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="essay-5">1 min</span></a></li>
+      <li class="part-break"><a href="#closing-treatise"><span class="n">VI</span><span class="t">The Cathedral of the Unhurried Hand</span><span class="leader" aria-hidden="true"></span><span class="min" data-min="closing-treatise">4 min</span></a></li>
+    </ol>
+    <p class="mass" id="folioMass">≈ 1,240 words · about 7 minutes at 200 wpm.</p>
+  </nav>
+
+  <section class="part reveal" id="part-1" aria-label="Part one">
+    <h2>Part I <span>// Five Field Notes from the Workbench</span></h2>
+  </section>
+  <p class="part-sub">Brief essays on craft, wit, and proportion.</p>
+
+  <article class="essay reveal" id="essay-1" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">01</span><span class="k-label">Shokunin</span><span class="k-meta">Kyoto · Hinoki · <span data-min="essay-1">1 min</span></span></p>
+      <h2>The Drawer Nobody Pulls Out</h2>
+    </header>
+    <div class="prose">
+      <p class="cap">A western apprentice once asked a master Japanese cabinetmaker why he spent two afternoons hand-planing the rear panel of a chest of drawers destined to stand flush against a plaster wall for a hundred years. The master looked mildly puzzled, as though asked why one bothers to wash behind one’s ears.</p>
+      <p>In the <em>shokunin</em> tradition, integrity is not a marketing claim; it is a private treaty between the maker and the material. Software engineers often assume users cannot see the source code, so they sweep brittle hacks behind a glossy landing page. Yet a system always betrays its underside—in the stutter of a scroll, the bloat of a cold load, or the panic of a midnight outage. Sand the back of the drawer. You will sleep better, and the wood will know.</p>
+    </div>
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>Private Integrity</p>
+      <button class="chime js-only" data-note="D4">Strike · D4</button>
+    </footer>
+  </article>
+
+  <div class="stitch" aria-hidden="true">✕</div>
+
+  <article class="essay reveal" id="essay-2" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">02</span><span class="k-label">Ettore Bugatti</span><span class="k-meta">Molsheim · 1924 · <span data-min="essay-2">1 min</span></span></p>
+      <h2>Why Ettore Refused to Paint Aluminum</h2>
+    </header>
+    <div class="prose">
+      <p class="cap">When rival manufacturers slathered thick enamel over rough iron crankcases, Ettore Bugatti had his mechanics scrape bare aluminum blocks with hand-tools until they gleamed like engine-turned watch cases. Paint, he argued, was a cosmetic alibi for a porous casting.</p>
+      <p>Worse still, Bugatti possessed a glorious intolerance for clumsy everyday objects. Finding no pasta machine or surgical forceps worthy of his workshop, he simply designed his own. That is the secret of high-craft engineering: you do not divide your life into “important tasks” and “trivial details.” Either your hand respects geometry when buttering toast, or it forgets geometry when sketching a cylinder head.</p>
+    </div>
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>No Cosmetic Alibis</p>
+      <button class="chime js-only" data-note="E4">Strike · E4</button>
+    </footer>
+  </article>
+
+  <div class="stitch" aria-hidden="true">✕</div>
+
+  <article class="essay reveal" id="essay-3" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">03</span><span class="k-label">Madeleine Vionnet</span><span class="k-meta">Avenue Montaigne · 45° · <span data-min="essay-3">1 min</span></span></p>
+      <h2>The Tyranny of the Straight Grain</h2>
+    </header>
+    <div class="prose">
+      <p class="cap">Cut a bolt of silk strictly along its warp and weft, and you get armor—stiff, boxy, and perpetually at war with the human shoulder. Rotate the pattern forty-five degrees onto the true bias, and the very same cloth suddenly acquires fluid intelligence, draping around movement like water over river stone.</p>
+      <p>Most digital layouts are cut on the straight grain: rigid pixel boxes forced to snap violently at arbitrary screen widths. When you build on the bias—using fluid typographic ratios and proportional margins—an interface stops arguing with the glass it lives inside.</p>
+    </div>
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>Intelligent Yield</p>
+      <button class="chime js-only" data-note="F#4">Strike · F♯4</button>
+    </footer>
+  </article>
+
+  <div class="stitch" aria-hidden="true">✕</div>
+
+  <article class="essay reveal" id="essay-4" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">04</span><span class="k-label">Sir Henry Royce</span><span class="k-meta">Derby · Stillness · <span data-min="essay-4">1 min</span></span></p>
+      <h2>A Coin on the Radiator at Idle</h2>
+    </header>
+    <div class="prose">
+      <p class="cap">In the early days of motoring, noise was mistaken for power; cars shook like threshing machines to prove they were alive. Henry Royce regarded vibration as a moral failing—proof of an unbalanced crank or an unexamined assumption. He balanced rotating assemblies until a silver coin could stand upright on the radiator shell while the engine ticked over.</p>
+      <p>Notice how rare that sovereign quietude has become on the modern web. Pop-ups ambush the reader; spinners jitter; layouts jump mid-sentence. True authority never shouts for your attention. It simply arrives, balanced to the gram, and lets you read in peace.</p>
+    </div>
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>Sovereign Silence</p>
+      <button class="chime js-only" data-note="A4">Strike · A4</button>
+    </footer>
+  </article>
+
+  <div class="stitch" aria-hidden="true">✕</div>
+
+  <article class="essay reveal" id="essay-5" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">05</span><span class="k-label">Physics &amp; Poise</span><span class="k-meta">Clothoid · Curvature · <span data-min="essay-5">1 min</span></span></p>
+      <h2>On Being Light on Your Feet</h2>
+    </header>
+    <div class="prose">
+      <p class="cap">If you drive straight at eighty miles an hour and suddenly wrench the steering wheel into a circular arc, your passengers are thrown sideways against the door. Highway engineers and coachbuilders solved this long ago with the <strong>clothoid</strong>—a spiral whose curvature increases linearly with distance. It allows a body in motion to enter a turn without a single jolt of lateral jerk.</p>
+      <p>Witty storytelling and graceful software obey the exact same kinematic law. A joke lands because the premise curves imperceptibly toward the punchline; an animation feels tactile because it is critically damped rather than violently snapped. Greatness rarely announces itself with a slam of the brakes. It glides into the bend so smoothly you only realize afterward how fast you were traveling.</p>
+    </div>
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>Linear Transition</p>
+      <button class="chime js-only" data-note="B4">Strike · B4</button>
+    </footer>
+  </article>
+
+  <section class="part reveal" id="part-2" aria-label="Part two">
+    <h2>Part II <span>// Closing Long-Form Treatise</span></h2>
+  </section>
+
+  <article class="essay treatise reveal" id="closing-treatise" tabindex="-1">
+    <header>
+      <p class="kicker"><span class="chip" aria-hidden="true">VI</span><span class="k-label">The Treatise</span><span class="k-meta">Four Movements · <span data-min="closing-treatise">4 min</span></span></p>
+      <h2>The Cathedral of the Unhurried Hand</h2>
+      <p class="standfirst">What a twelfth-century joiner, a Parisian pattern-cutter, and a coachbuilt grand tourer know about building things that outlive their creators.</p>
+    </header>
+
+    <nav class="movements" aria-label="Movements">
+      <a href="#mov-1"><span class="rn">I</span>The Illusion of Speed</a>
+      <a href="#mov-2"><span class="rn">II</span>The Architecture of Restraint</a>
+      <a href="#mov-3"><span class="rn">III</span>Mathematics as Empathy</a>
+      <a href="#mov-4"><span class="rn">IV</span>The Maker’s Signature</a>
+    </nav>
+
+    <section class="movement" id="mov-1">
+      <h3><span class="mov-n">I.</span>The Illusion of Speed</h3>
+      <div class="prose">
+        <p class="cap">Walk through any modern technology campus and you will hear a single incantation repeated like a prayer wheel: <em>ship fast</em>. Speed has been elevated from a tactical advantage to a supreme virtue, as though the mere velocity of delivery could redeem an incoherent idea. Yet anyone who has ever watched a master tailor cut a sleeve or an aerospace machinist true a turbine blade knows a curious paradox: the fastest way to build something extraordinary is to refuse to hurry the foundation.</p>
+        <p>When Ettore Bugatti designed the Type 35 Grand Prix car in 1924, his rivals mocked the hollow, forged front axle—a sculptural masterpiece that tapered toward the ends and was pierced cleanly for the springs. It took vastly more hours to forge and machine than a crude stamped beam. Yet by slashing unsprung weight, that single piece of metal allowed the tires to kiss uneven gravel roads while heavier cars bounced helplessly into the hedges. Bugatti won over two thousand races not because he rushed the drawing board, but because he spent his time removing every gram that did not earn its passage.</p>
+      </div>
+      <figure class="quote">
+        <blockquote>“Whatever is rightly done, however humble, is noble.”</blockquote>
+        <figcaption>— Sir Henry Royce, carved above the workbench at Derby</figcaption>
+      </figure>
+    </section>
+
+    <section class="movement" id="mov-2">
+      <h3><span class="mov-n">II.</span>The Architecture of Restraint</h3>
+      <div class="prose">
+        <p>There is a temptation, whenever one possesses formidable tools, to use all of them at once. Amateur writers reach for three adjectives where one sharp verb would draw blood; junior engineers import forty megabytes of dependencies to render a button that could have been written in twelve lines of semantic markup. Restraint is the hardest discipline in any atelier because it requires the confidence to let silence do half the work.</p>
+        <p>Consider the Japanese art of <em>kigumi</em>—interlocking wooden joinery perfected over a millennium of temple construction. Without a drop of glue or a single iron nail, beams of cypress are carved with interlocking mortises and wedges that tighten under the weight of the roof itself. When an earthquake strikes, a nailed building snaps; a <em>kigumi</em> structure flexes, absorbs the kinetic fury of the earth, and settles back into plumb. Simplicity is not the absence of complexity; it is complexity resolved until no loose parts remain to rattle.</p>
+      </div>
+    </section>
+
+    <section class="movement" id="mov-3">
+      <h3><span class="mov-n">III.</span>Mathematics as Empathy</h3>
+      <div class="prose">
+        <p>We are taught in school to view mathematics and poetry as rival kingdoms—one cold and exact, the other warm and intuitive. In practice, proportion is the highest form of empathy a designer can offer another human being. When a page observes the Golden Ratio between its margins and its text column, the reader’s eye does not have to hunt for the next line; the geometry cradles attention effortlessly.</p>
+        <p>In haute couture, a <em>première d’atelier</em> spends dozens of hours adjusting the pitch of a sleeve by two millimeters. No client ever walks out of a fitting saying, “Thank goodness you rotated that armhole by two millimeters.” Instead, they look in the mirror, stand an inch taller, and feel inexplicably at ease in their own skin. Good physics and clean mathematics work invisibly so the human being at the center of the experience feels sovereign.</p>
+      </div>
+    </section>
+
+    <section class="movement" id="mov-4">
+      <h3><span class="mov-n">IV.</span>The Maker’s Signature</h3>
+      <div class="prose">
+        <p>At the end of every great film, every cathedral restoration, and every bespoke commission, there comes a quiet moment when the scaffolding is struck and the workshop is swept clean. What remains is not a list of features or a boast about hours logged, but an unmistakable posture—a way of meeting the world that says: <em>someone cared enough to get the unseen parts right</em>.</p>
+        <p>Whether you are writing an essay, tuning a suspension, basting a lapel, or crafting a single HTML file that opens instantaneously without asking permission from a distant server, you are casting a vote for the kind of civilization you wish to inhabit. Build lightly. Cut on the bias. Balance the crank until the coin stands upright. And leave behind work whose lining is never ashamed of the light.</p>
+      </div>
+    </section>
+
+    <footer class="essay-foot">
+      <p class="doctrine"><span>Doctrine</span>The Unhurried Hand</p>
+      <button class="chime js-only" id="coda">Coda · Strike all five</button>
+    </footer>
+    <p class="coda-note">D · E · F♯ · A · B — the voice of each field note, in unison.</p>
+  </article>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact reveal">
+        <h3>The Mass</h3>
+        <p><strong><span id="statWords">≈ 1,240</span> words · <span id="statMin">≈ 7</span> minutes</strong> at 200 wpm, measured from the prose on load — the folio does not inflate its own weight. The thread in the left margin is a basting seam: it stitches itself as you read.</p>
+      </div>
+      <div class="fact reveal">
+        <h3>The Setting</h3>
+        <p>Hand-set in <strong>Iowan Old Style, Palatino or Georgia</strong> — whichever your system owns. One file, zero dependencies: no fonts fetched, no scripts imported, no trackers, no network requests of any kind.</p>
+      </div>
+      <div class="fact reveal">
+        <h3>The Chimes</h3>
+        <p>Five strikes in <strong>D-major pentatonic</strong> — D4, E4, F♯4, A4, B4 — synthesised in WebAudio only when struck, never autoplayed. The coda at the end of the treatise reunites all five.</p>
+      </div>
+      <div class="fact reveal">
+        <h3>The Keys</h3>
+        <p><strong>1–6</strong> jump to a piece · <strong>N</strong> night vellum · <strong>P</strong> print folio · <strong>+ / −</strong> type size · <strong>0</strong> reset. Everything also works by hand, and the whole folio reads with JavaScript disabled.</p>
+      </div>
+    </div>
+    <p class="zero-line">The Atelier Compendium · Five Field Notes &amp; One Closing Treatise<br>Zero Dependencies · Hand-Set in Single-File Vellum</p>
+    <a class="return" href="#top">Return to the masthead ↑</a>
+    <p class="print-only">Printed from the single-file folio · the-atelier-compendium.html</p>
+  </div>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+
+<script>
+(function () {
+'use strict';
+var d = document.documentElement;
+var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+var $  = function (s, c) { return (c || document).querySelector(s); };
+var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+var say = function (t) { var a = $('#announcer'); if (a) { a.textContent = ''; requestAnimationFrame(function () { a.textContent = t; }); } };
+var store = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+
+try {
+  /* ── Theme ─────────────────────────────────────────────── */
+  var themeBtn = $('#themeToggle'), metaTheme = $('#metaTheme');
+  function paintTheme() {
+    var night = d.getAttribute('data-theme') === 'sumi';
+    if (themeBtn) {
+      $('.full', themeBtn).textContent = night ? 'Day Vellum' : 'Night Vellum';
+      $('.abbr', themeBtn).textContent = night ? 'Day' : 'Night';
+      themeBtn.setAttribute('aria-pressed', String(night));
+    }
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#161310' : '#f4efe4');
+  }
+  function toggleTheme() {
+    var t = d.getAttribute('data-theme') === 'sumi' ? 'vellum' : 'sumi';
+    d.setAttribute('data-theme', t); store('atelier.theme', t);
+    paintTheme(); say(t === 'sumi' ? 'Night vellum, sumi ink' : 'Day vellum');
+  }
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  paintTheme();
+
+  /* ── Type scale ────────────────────────────────────────── */
+  var SIZES = [87.5, 93.75, 100, 106.25, 112.5, 118.75, 125], ti = 2;
+  try { var ix = SIZES.indexOf(parseFloat(localStorage.getItem('atelier.type'))); if (ix > -1) ti = ix; } catch (e) {}
+  function paintType() {
+    d.style.fontSize = SIZES[ti] + '%';
+    var dn = $('#typeDown'), up = $('#typeUp');
+    if (dn) dn.disabled = ti === 0;
+    if (up) up.disabled = ti === SIZES.length - 1;
+  }
+  function stepType(n) {
+    ti = Math.min(SIZES.length - 1, Math.max(0, ti + n));
+    paintType(); store('atelier.type', String(SIZES[ti]));
+    say('Text size ' + SIZES[ti] + ' percent');
+  }
+  var dn = $('#typeDown'), up = $('#typeUp');
+  if (dn) dn.addEventListener('click', function () { stepType(-1); });
+  if (up) up.addEventListener('click', function () { stepType(1); });
+  paintType();
+
+  /* ── Folio mass: measured, never asserted ──────────────── */
+  var WPM = 200;
+  var ids = ['essay-1', 'essay-2', 'essay-3', 'essay-4', 'essay-5', 'closing-treatise'];
+  var total = 0;
+  ids.forEach(function (id) {
+    var el = document.getElementById(id); if (!el) return;
+    var text = $$('.prose, .quote', el).map(function (p) { return p.textContent; }).join(' ');
+    var w = (text.match(/\S+/g) || []).length; total += w;
+    var min = Math.max(1, Math.ceil(w / WPM));
+    $$('[data-min="' + id + '"]').forEach(function (m) { m.textContent = min + ' min'; });
+  });
+  var mins = Math.max(1, Math.ceil(total / WPM));
+  var fm = $('#folioMass');
+  if (fm) fm.textContent = 'Measured, not estimated — ' + total.toLocaleString() + ' words · about ' + mins + ' minutes at ' + WPM + ' wpm.';
+  var sw = $('#statWords'), sm = $('#statMin');
+  if (sw) sw.textContent = total.toLocaleString();
+  if (sm) sm.textContent = String(mins);
+
+  /* ── Reveals: enter once, on the clothoid ──────────────── */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ── Where the reader stands ───────────────────────────── */
+  var short = {
+    'masthead': 'Folio IV · The Index',
+    'essay-1': '01 · The Drawer Nobody Pulls Out',
+    'essay-2': '02 · Why Ettore Refused to Paint Aluminum',
+    'essay-3': '03 · The Tyranny of the Straight Grain',
+    'essay-4': '04 · A Coin on the Radiator at Idle',
+    'essay-5': '05 · On Being Light on Your Feet',
+    'closing-treatise': 'VI · The Cathedral of the Unhurried Hand'
+  };
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        $$('.index a').forEach(function (a) { a.removeAttribute('aria-current'); });
+        var link = $('.index a[href="#' + id + '"]');
+        if (link) link.setAttribute('aria-current', 'location');
+        var now = $('#barNow'); if (now) now.textContent = short[id] || '';
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    ['masthead'].concat(ids).forEach(function (id) {
+      var el = document.getElementById(id); if (el) spy.observe(el);
+    });
+  }
+
+  /* ── The basting seam: critically damped follow ────────── */
+  var target = 0, cur = 0, raf = null;
+  function apply() { d.style.setProperty('--progress', cur.toFixed(4)); }
+  function tick() {
+    cur += (target - cur) * .16;
+    if (Math.abs(target - cur) < .0004) { cur = target; apply(); raf = null; return; }
+    apply(); raf = requestAnimationFrame(tick);
+  }
+  function measure() {
+    var h = d.scrollHeight - window.innerHeight;
+    target = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    if (reduce.matches) { cur = target; apply(); }
+    else if (!raf) raf = requestAnimationFrame(tick);
+  }
+  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+
+  /* ── Chimes: struck metal, synthesised, never autoplayed ── */
+  var NOTES = { 'D4': 293.66, 'E4': 329.63, 'F#4': 369.99, 'A4': 440.00, 'B4': 493.88 };
+  var ac = null;
+  function strike(freq, when, vel) {
+    when = when || 0; vel = vel || 1;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { say('Audio is unavailable in this browser'); return; }
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    var t = ac.currentTime + when;
+    var master = ac.createGain();
+    master.gain.value = .15 * vel;
+    master.connect(ac.destination);
+    /* Fundamental plus two inharmonic partials: a struck bar, not a beep. */
+    [[1, 1, 2.4], [2.756, .4, 1.3], [5.404, .15, .7]].forEach(function (p) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq * p[0];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(p[1], t + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, t + p[2]);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + p[2] + .1);
+    });
+    setTimeout(function () { master.disconnect(); }, (when + 3) * 1000);
+  }
+  function pulse(el) {
+    el.classList.remove('rung'); void el.offsetWidth; el.classList.add('rung');
+    setTimeout(function () { el.classList.remove('rung'); }, 800);
+  }
+  $$('.chime[data-note]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { strike(NOTES[b.getAttribute('data-note')]); say('Chime struck'); } catch (e) { say('Audio is unavailable'); }
+      pulse(b);
+    });
+  });
+  var coda = $('#coda');
+  if (coda) coda.addEventListener('click', function () {
+    try {
+      ['D4', 'E4', 'F#4', 'A4', 'B4'].forEach(function (n, i) { strike(NOTES[n], i * .13, .9); });
+      say('All five chimes struck in unison');
+    } catch (e) { say('Audio is unavailable'); }
+    pulse(coda);
+  });
+
+  /* ── Print ─────────────────────────────────────────────── */
+  var pb = $('#printBtn');
+  if (pb) pb.addEventListener('click', function () { window.print(); });
+
+  /* ── Keys ──────────────────────────────────────────────── */
+  window.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable)) return;
+    var k = e.key;
+    if (k >= '1' && k <= '6') {
+      var el = document.getElementById(ids[+k - 1]);
+      if (el) { el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
+    }
+    else if (k === 'n' || k === 'N') toggleTheme();
+    else if (k === 'p' || k === 'P') window.print();
+    else if (k === '+' || k === '=') stepType(1);
+    else if (k === '-' || k === '_') stepType(-1);
+    else if (k === '0') { ti = 2; paintType(); store('atelier.type', '100'); say('Text size reset'); }
+  });
+
+  /* ── For the one who inspects ──────────────────────────── */
+  try {
+    console.info('%cThe Atelier Compendium · Folio IV\n%cYou pulled the drawer nobody pulls out. The back is sanded:\none file, zero dependencies, nothing fetched, nothing tracked.',
+      'font-weight:bold', '');
+  } catch (e) {}
+
+} catch (err) {
+  /* Sovereign silence: if anything fails, the prose must still arrive. */
+  $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  try { console.warn('Folio degraded gracefully:', err); } catch (e) {}
+}
+})();
+</script>
+<a href="./" aria-label="Back to the index" style="position:fixed;left:12px;bottom:12px;z-index:99;font:22px serif;color:#8a8a8a;text-decoration:none">←</a>
+</body>
+</html>

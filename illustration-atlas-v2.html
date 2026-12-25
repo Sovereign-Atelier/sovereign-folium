@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORM &amp; FOLIO — Complete Graphics &amp; Illustration Atlas</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-alt: #EDE8DC;
+      --ink: #161513;
+      --muted: #5E5A52;
+      --accent-1: #E85D3F; /* Terracotta */
+      --accent-2: #2A6F97; /* Cobalt */
+      --accent-3: #D99B26; /* Ochre */
+      --accent-4: #386641; /* Sage */
+      --accent-5: #7B2CBF; /* Electric Violet */
+      --border: #161513;
+      --radius: 16px;
+      --shadow: 6px 6px 0px var(--border);
+      --shadow-lg: 10px 10px 0px var(--border);
+      --font-serif: "Georgia", "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #121110;
+      --surface: #1C1A18;
+      --surface-alt: #25221F;
+      --ink: #F4EFE6;
+      --muted: #A8A094;
+      --border: #F4EFE6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-pill {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 5% 3.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 5.1rem);
+      line-height: 0.98;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-1);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-stats strong {
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .hero-deck {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .deck-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    /* Marquee */
+    .marquee {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 32s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Controls & Search */
+    .controls {
+      padding: 2.75rem 5% 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-box {
+      padding: 0.55rem 1.1rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-width: 250px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.48rem 1.05rem;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Bento Grid */
+    .grid {
+      padding: 1.25rem 5% 5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.85rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .card.featured {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 760px) {
+      .card.featured { grid-column: span 1; }
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .art-stage {
+      height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid var(--border);
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-stage svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover .art-stage svg {
+      transform: scale(1.06);
+    }
+
+    .era-tag {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 1.35rem 1.5rem 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.75rem;
+      line-height: 1.12;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .meta-tags span {
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(128, 128, 128, 0.3);
+    }
+
+    /* Kinetic Animations for Motion & Glitch */
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    .spin-slow { transform-origin: 120px 90px; animation: orbitSpin 10s linear infinite; }
+    .pulse-core { transform-origin: 120px 90px; animation: pulseDot 2.2s ease-in-out infinite; }
+
+    /* Modal Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 16, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 200;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 12px 12px 0px var(--border);
+      position: relative;
+    }
+
+    .modal-preview {
+      height: 190px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-preview svg {
+      height: 100%;
+      width: auto;
+    }
+
+    .modal-box h3 {
+      font-size: 2.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .spec-grid strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 0.3rem 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding: 2.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      Form &amp; Folio
+      <span class="logo-pill">12 Styles</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-pill" id="surpriseBtn" title="Inspect a random style">&#10024; Surprise Me</button>
+      <button class="btn-pill" id="themeToggle" aria-label="Toggle dark mode">&#9789; Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>An interactive atlas of <em>graphic</em> &amp; <em>illustrative</em> languages.</h1>
+      <p>From crisp mathematical vectors and retro pixel grids to tactile risograph halftones, neo-brutalist collages, and kinetic motion systems—crafted entirely in zero-dependency inline SVG.</p>
+      <div class="hero-stats">
+        <div><strong>12</strong> Distinct Disciplines</div>
+        <div><strong>5</strong> Visual Families</div>
+        <div><strong>0 KB</strong> External Assets</div>
+      </div>
+    </div>
+
+    <div class="hero-deck">
+      <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-style graphic collage">
+        <rect width="420" height="260" rx="10" fill="#F6F3EC"/>
+        <!-- Bauhaus Circle -->
+        <circle cx="95" cy="125" r="65" fill="#E85D3F" stroke="#161513" stroke-width="2.5"/>
+        <!-- Isometric Block -->
+        <polygon points="210,45 265,75 210,105 155,75" fill="#7FB3D5" stroke="#161513" stroke-width="2.5"/>
+        <polygon points="155,75 210,105 210,155 155,125" fill="#2A6F97" stroke="#161513" stroke-width="2.5"/>
+        <polygon points="265,75 210,105 210,155 265,125" fill="#1B4965" stroke="#161513" stroke-width="2.5"/>
+        <!-- Pixel Stair -->
+        <rect x="295" y="60" width="22" height="22" fill="#386641" stroke="#161513" stroke-width="2"/>
+        <rect x="317" y="82" width="22" height="22" fill="#E9B44C" stroke="#161513" stroke-width="2"/>
+        <rect x="339" y="104" width="22" height="22" fill="#7B2CBF" stroke="#161513" stroke-width="2"/>
+        <!-- Botanical Wave -->
+        <path d="M50 205 Q 130 155, 210 205 T 370 195" stroke="#161513" stroke-width="3" fill="none"/>
+        <circle cx="210" cy="205" r="8" fill="#E9B44C" stroke="#161513" stroke-width="2.5"/>
+      </svg>
+      <div class="deck-caption">
+        <span>FIG 00 &mdash; COMPOSITE SPECIMEN</span>
+        <span>CLICK ANY CARD TO INSPECT &rarr;</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      FLAT VECTOR &nbsp;&#10022;&nbsp; EDITORIAL GRAIN &nbsp;&#10022;&nbsp; 3D ISOMETRIC &nbsp;&#10022;&nbsp; BOTANICAL LINE ART &nbsp;&#10022;&nbsp; RISOGRAPH &nbsp;&#10022;&nbsp; PIXEL ART &nbsp;&#10022;&nbsp; BRUTALIST COLLAGE &nbsp;&#10022;&nbsp; OP ART &nbsp;&#10022;&nbsp; CLAYMORPHISM &nbsp;&#10022;&nbsp; WOODCUT ENGRAVING &nbsp;&#10022;&nbsp; KINETIC MOTION &nbsp;&#10022;&nbsp; TECHNICAL BLUEPRINT &nbsp;&#10022;&nbsp;
+      FLAT VECTOR &nbsp;&#10022;&nbsp; EDITORIAL GRAIN &nbsp;&#10022;&nbsp; 3D ISOMETRIC &nbsp;&#10022;&nbsp; BOTANICAL LINE ART &nbsp;&#10022;&nbsp; RISOGRAPH &nbsp;&#10022;&nbsp; PIXEL ART &nbsp;&#10022;&nbsp; BRUTALIST COLLAGE &nbsp;&#10022;&nbsp; OP ART &nbsp;&#10022;&nbsp; CLAYMORPHISM &nbsp;&#10022;&nbsp; WOODCUT ENGRAVING &nbsp;&#10022;&nbsp; KINETIC MOTION &nbsp;&#10022;&nbsp; TECHNICAL BLUEPRINT &nbsp;&#10022;&nbsp;
+    </div>
+  </div>
+
+  <section id="showcase" class="controls">
+    <div class="controls-top">
+      <h2 style="font-size: 2.4rem;">Style Directory</h2>
+      <input type="search" id="searchInput" class="search-box" placeholder="Search styles, tools, or eras..." aria-label="Search illustration styles" />
+    </div>
+    <div class="filter-group" role="tablist">
+      <button class="filter-btn active" data-filter="all">All Styles (12)</button>
+      <button class="filter-btn" data-filter="vector">Vector &amp; Geometric</button>
+      <button class="filter-btn" data-filter="print">Print &amp; Tactile</button>
+      <button class="filter-btn" data-filter="spatial">3D &amp; Dimensional</button>
+      <button class="filter-btn" data-filter="organic">Hand-Crafted &amp; Ink</button>
+      <button class="filter-btn" data-filter="digital">Digital &amp; Kinetic</button>
+    </div>
+  </section>
+
+  <main class="grid" id="gallery">
+
+    <!-- 01: Flat Geometric -->
+    <article class="card featured" data-category="vector" data-badge="01 / Vector &amp; Geometric" data-title="Flat Geometric &amp; Bauhaus" data-best="Brand systems, UI iconography, SaaS onboarding" data-tools="Figma, Adobe Illustrator, SVG Code" data-desc="Built on strict mathematical grids, primary color blocking, and zero drop shadows. Scales infinitely without losing razor-sharp legibility across any screen density.">
+      <div class="art-stage" style="background:#FDF3DC;">
+        <span class="era-tag">1920s &rarr; Modern UI</span>
+        <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="25" width="90" height="90" fill="#E85D3F" stroke="#161513" stroke-width="2.5"/>
+          <circle cx="180" cy="70" r="45" fill="#2A6F97" stroke="#161513" stroke-width="2.5"/>
+          <polygon points="245,115 295,25 345,115" fill="#E9B44C" stroke="#161513" stroke-width="2.5"/>
+          <rect x="30" y="130" width="160" height="28" rx="14" fill="#386641" stroke="#161513" stroke-width="2.5"/>
+          <circle cx="235" cy="144" r="14" fill="#161513"/>
+          <rect x="270" y="130" width="75" height="28" fill="#FFFFFF" stroke="#161513" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-3);">01 / Vector &amp; Geometric</span>
+          <h3>Flat Geometric &amp; Bauhaus</h3>
+          <p>Clean mathematical primitives, bold primary fills, and modular grids engineered for scalable digital interfaces and brand identities.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Infinite Scale</span><span>Primary Palette</span><span>Grid-Locked</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02: Risograph & Halftone -->
+    <article class="card" data-category="print" data-badge="02 / Print &amp; Tactile" data-title="Risograph &amp; Halftone Grain" data-best="Editorial articles, zines, music posters" data-tools="Procreate, Photoshop, Risograph Duplicator" data-desc="Emulates soy-ink stencil printing with intentional color misregistration, overlapping translucent spot inks, and stippled halftone dot gradients.">
+      <div class="art-stage" style="background:#FCECE8;">
+        <span class="era-tag">1980s Print</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="risoDots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.8" fill="#2A6F97"/>
+            </pattern>
+          </defs>
+          <!-- Misregistered layers -->
+          <circle cx="105" cy="92" r="54" fill="#E85D3F" opacity="0.85"/>
+          <circle cx="132" cy="84" r="54" fill="url(#risoDots)"/>
+          <polygon points="75,142 125,44 175,142" stroke="#161513" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-1);">02 / Print &amp; Tactile</span>
+          <h3>Risograph &amp; Halftone</h3>
+          <p>Overprinting spot inks, charming registration offsets, and stippled grain textures.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Spot Ink</span><span>Misregistration</span><span>Editorial</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03: 3D Isometric -->
+    <article class="card" data-category="spatial" data-badge="03 / 3D &amp; Dimensional" data-title="3D Isometric Diorama" data-best="Cloud architecture diagrams, product explainers" data-tools="Blender, Spline, Illustrator 30&deg; Grid" data-desc="Constructed along 30-degree axonometric axes without vanishing points, allowing complex systems, buildings, and workflows to read clearly at a glance.">
+      <div class="art-stage" style="background:#E8F1F6;">
+        <span class="era-tag">Axonometric</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="120,76 176,106 120,136 64,106" fill="#7FB3D5" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="64,106 120,136 120,166 64,136" fill="#2A6F97" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="176,106 120,136 120,166 176,136" fill="#1B4965" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="120,20 156,40 120,60 84,40" fill="#F7D08A" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="84,40 120,60 120,85 84,65" fill="#E9B44C" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="156,40 120,60 120,85 156,65" fill="#C98A2B" stroke="#161513" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-2);">03 / 3D &amp; Dimensional</span>
+          <h3>3D Isometric</h3>
+          <p>30-degree axonometric planes and directional shading that turn data into miniature worlds.</p>
+        </div>
+        <div class="meta-tags">
+          <span>30&deg; Grid</span><span>No Vanishing Point</span><span>Spatial</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04: Botanical Monoline -->
+    <article class="card" data-category="organic" data-badge="04 / Hand-Crafted &amp; Ink" data-title="Botanical &amp; Monoline Art" data-best="Artisanal packaging, wedding stationery, wellness" data-tools="Ink Pen, Illustrator Brush, Fresco" data-desc="Uses uniform stroke weights, organic curves, and generous negative space to evoke warmth, craftsmanship, and quiet sophistication.">
+      <div class="art-stage" style="background:#EAF2EC;">
+        <span class="era-tag">Organic Ink</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 160 C 118 115, 122 70, 120 26" stroke="#161513" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M120 126 C 86 122, 70 102, 75 82 C 95 84, 114 102, 120 126 Z" fill="#A3C9A8" stroke="#161513" stroke-width="2.2"/>
+          <path d="M120 100 C 154 96, 170 76, 165 56 C 145 58, 126 76, 120 100 Z" fill="#A3C9A8" stroke="#161513" stroke-width="2.2"/>
+          <path d="M120 72 C 92 68, 80 50, 84 34 C 102 36, 115 52, 120 72 Z" fill="#386641" stroke="#161513" stroke-width="2.2"/>
+          <circle cx="120" cy="22" r="6" fill="#E85D3F" stroke="#161513" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-4);">04 / Hand-Crafted &amp; Ink</span>
+          <h3>Botanical Line Art</h3>
+          <p>Continuous monoline contours and negative space tailored for tactile packaging.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Monoline</span><span>Packaging</span><span>Organic</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05: Pixel Art -->
+    <article class="card" data-category="digital" data-badge="05 / Digital &amp; Kinetic" data-title="Retro Pixel &amp; Voxel Art" data-best="Indie games, developer badges, nostalgic campaigns" data-tools="Aseprite, Piskel, CSS Grid" data-desc="Every individual pixel is deliberately placed on a low-resolution raster grid with strict color palettes and manual anti-aliasing.">
+      <div class="art-stage" style="background:#F3E8FF;">
+        <span class="era-tag">8-Bit / 16-Bit</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <!-- Pixel Heart / Gem -->
+          <rect x="80" y="45" width="20" height="20" fill="#E85D3F"/>
+          <rect x="100" y="45" width="20" height="20" fill="#E85D3F"/>
+          <rect x="140" y="45" width="20" height="20" fill="#E85D3F"/>
+          <rect x="160" y="45" width="20" height="20" fill="#E85D3F"/>
+          <rect x="60" y="65" width="140" height="20" fill="#E85D3F"/>
+          <rect x="80" y="65" width="20" height="20" fill="#FFFFFF"/>
+          <rect x="60" y="85" width="140" height="20" fill="#C93B1E"/>
+          <rect x="80" y="105" width="100" height="20" fill="#C93B1E"/>
+          <rect x="100" y="125" width="60" height="20" fill="#9E2A12"/>
+          <rect x="120" y="145" width="20" height="20" fill="#9E2A12"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-5);">05 / Digital &amp; Kinetic</span>
+          <h3>Retro Pixel Art</h3>
+          <p>Deliberate pixel-level placement, limited palettes, and crisp stair-stepped geometry.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Crisp Edges</span><span>8-Bit Grid</span><span>Nostalgia</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06: Neo-Brutalist Collage -->
+    <article class="card" data-category="print" data-badge="06 / Print &amp; Tactile" data-title="Neo-Brutalist Dada Collage" data-best="Culture magazines, festival branding, album covers" data-tools="Photoshop, Cut Paper, Mixed Media" data-desc="Combines torn paper cutouts, high-contrast halftone photography, tilted stickers, and raw typographic stamps for high-energy visual disruption.">
+      <div class="art-stage" style="background:#FFF3B0;">
+        <span class="era-tag">Dada &rarr; Punk</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="42" y="34" width="110" height="95" transform="rotate(-6 42 34)" fill="#FFFFFF" stroke="#161513" stroke-width="2.5"/>
+          <polygon points="115,35 195,55 175,145 95,125" fill="#E85D3F" stroke="#161513" stroke-width="2.5"/>
+          <circle cx="95" cy="95" r="32" fill="#2A6F97" stroke="#161513" stroke-width="2.5"/>
+          <rect x="125" y="105" width="76" height="30" transform="rotate(8 125 105)" fill="#161513"/>
+          <text x="134" y="126" fill="#FFF3B0" font-family="monospace" font-size="13" font-weight="bold" transform="rotate(8 125 105)">CUT/PASTE</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-1);">06 / Print &amp; Tactile</span>
+          <h3>Brutalist Collage</h3>
+          <p>Layered cutouts, tilted stickers, and unapologetic contrast inspired by zine culture.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Mixed Media</span><span>Zine</span><span>High Contrast</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07: Claymorphism & Soft 3D -->
+    <article class="card" data-category="spatial" data-badge="07 / 3D &amp; Dimensional" data-title="Claymorphism &amp; Soft 3D" data-best="Fintech apps, playful consumer products, avatars" data-tools="Blender, Cinema 4D, Spline" data-desc="Features plump, rounded geometries with matte subsurface-like shading, soft inner highlights, and approachable toy-like tactile warmth.">
+      <div class="art-stage" style="background:#FDE8EF;">
+        <span class="era-tag">Tactile 3D</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="clayPink" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FF9EBB"/>
+              <stop offset="70%" stop-color="#E85D75"/>
+              <stop offset="100%" stop-color="#B83B52"/>
+            </radialGradient>
+            <radialGradient id="clayBlue" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#90E0EF"/>
+              <stop offset="70%" stop-color="#0096C7"/>
+              <stop offset="100%" stop-color="#023E8A"/>
+            </radialGradient>
+          </defs>
+          <rect x="52" y="38" width="92" height="92" rx="34" fill="url(#clayPink)"/>
+          <circle cx="154" cy="108" r="42" fill="url(#clayBlue)"/>
+          <ellipse cx="82" cy="58" rx="14" ry="7" transform="rotate(-25 82 58)" fill="#FFFFFF" opacity="0.55"/>
+          <ellipse cx="140" cy="88" rx="11" ry="5" transform="rotate(-25 140 88)" fill="#FFFFFF" opacity="0.55"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-2);">07 / 3D &amp; Dimensional</span>
+          <h3>Claymorphism &amp; Soft 3D</h3>
+          <p>Inflated silhouettes, matte specular highlights, and friendly sculptural depth.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Soft Shading</span><span>Tactile</span><span>Friendly UI</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 08: Woodcut & Engraving -->
+    <article class="card" data-category="organic" data-badge="08 / Hand-Crafted &amp; Ink" data-title="Woodcut &amp; Etching Hatch" data-best="Craft beverages, book covers, heritage brands" data-tools="Linocut Gouge, Procreate Engraving Brushes" data-desc="Builds light and shadow through parallel hatching, cross-hatching, and carved relief lines reminiscent of classic printmaking and currency engraving.">
+      <div class="art-stage" style="background:#EFECE4;">
+        <span class="era-tag">Relief Print</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="90" r="58" stroke="#161513" stroke-width="3" fill="#FFFFFF"/>
+          <!-- Engraved Hatching Lines -->
+          <path d="M68 70 H172 M63 80 H177 M62 90 H178 M63 100 H177 M68 110 H172 M76 120 H164 M88 130 H152" stroke="#161513" stroke-width="2.2"/>
+          <polygon points="120,42 155,118 85,118" fill="#EFECE4" stroke="#161513" stroke-width="2.5"/>
+          <line x1="120" y1="42" x2="120" y2="118" stroke="#161513" stroke-width="2"/>
+          <line x1="103" y1="80" x2="120" y2="118" stroke="#161513" stroke-width="2"/>
+          <line x1="137" y1="80" x2="120" y2="118" stroke="#161513" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-4);">08 / Hand-Crafted &amp; Ink</span>
+          <h3>Woodcut &amp; Engraving</h3>
+          <p>Carved relief contours and rhythmic cross-hatching with timeless heritage gravitas.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Cross-Hatch</span><span>Heritage</span><span>Printmaking</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 09: Op Art & Psychedelic -->
+    <article class="card" data-category="vector" data-badge="09 / Vector &amp; Geometric" data-title="Op Art &amp; Optical Illusion" data-best="Event posters, fashion textiles, album art" data-tools="Illustrator Blend Tool, Algorithmic SVG" data-desc="Uses high-contrast repeating geometric progressions and warped grids to create a perceptual sensation of vibration, movement, and depth.">
+      <div class="art-stage" style="background:#FFFFFF;">
+        <span class="era-tag">1960s Optical</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="90" r="74" fill="#161513"/>
+          <circle cx="120" cy="90" r="62" fill="#FFFFFF"/>
+          <circle cx="126" cy="90" r="50" fill="#161513"/>
+          <circle cx="132" cy="90" r="38" fill="#FFFFFF"/>
+          <circle cx="138" cy="90" r="26" fill="#161513"/>
+          <circle cx="144" cy="90" r="14" fill="#E85D3F"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-3);">09 / Vector &amp; Geometric</span>
+          <h3>Op Art &amp; Optical</h3>
+          <p>Concentric rhythm and perceptual contrast that trick the eye into seeing motion.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Optical</span><span>High Contrast</span><span>Algorithmic</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10: Technical Blueprint -->
+    <article class="card" data-category="spatial" data-badge="10 / 3D &amp; Dimensional" data-title="Technical Blueprint &amp; Cutaway" data-best="Hardware launches, engineering docs, infographics" data-tools="AutoCAD, Rhino, Vector Wireframe" data-desc="Exposes internal mechanics using orthographic callouts, dimension arrows, dashed hidden lines, and precision engineering grids.">
+      <div class="art-stage" style="background:#1B4965;">
+        <span class="era-tag">CAD / Spec</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="blueGrid" width="15" height="15" patternUnits="userSpaceOnUse">
+              <path d="M 15 0 L 0 0 0 15" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.25"/>
+            </pattern>
+          </defs>
+          <rect width="240" height="180" fill="url(#blueGrid)"/>
+          <circle cx="120" cy="90" r="52" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="120" cy="90" r="34" stroke="#7FB3D5" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="45" y1="90" x2="195" y2="90" stroke="#FFFFFF" stroke-width="1.2"/>
+          <line x1="120" y1="20" x2="120" y2="160" stroke="#FFFFFF" stroke-width="1.2"/>
+          <text x="155" y="42" fill="#F7D08A" font-family="monospace" font-size="10">&Oslash; 104mm</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-2);">10 / 3D &amp; Dimensional</span>
+          <h3>Technical Blueprint</h3>
+          <p>Orthographic wireframes, dimension callouts, and schematic precision.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Schematic</span><span>Wireframe</span><span>Precision</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11: Kinetic & Generative Motion -->
+    <article class="card" data-category="digital" data-badge="11 / Digital &amp; Kinetic" data-title="Kinetic &amp; Generative Motion" data-best="Interactive hero headers, micro-interactions, Lottie" data-tools="CSS Keyframes, Lottie, p5.js, Rive" data-desc="Brings vector primitives to life with continuous orbital loops, spring physics, and code-driven procedural motion.">
+      <div class="art-stage" style="background:#161513;">
+        <span class="era-tag">Live Loop</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="90" r="56" stroke="#5E5A52" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <g class="spin-slow">
+            <circle cx="120" cy="34" r="10" fill="#E85D3F"/>
+            <circle cx="176" cy="90" r="8" fill="#E9B44C"/>
+            <circle cx="64" cy="90" r="8" fill="#7FB3D5"/>
+          </g>
+          <circle class="pulse-core" cx="120" cy="90" r="22" fill="#F6F3EC"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-5);">11 / Digital &amp; Kinetic</span>
+          <h3>Kinetic &amp; Generative</h3>
+          <p>Procedural orbital physics and lightweight vector loops animated in real time.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Live SVG</span><span>Lottie / Rive</span><span>Procedural</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12: Ukiyo-e & Flat Woodblock -->
+    <article class="card" data-category="organic" data-badge="12 / Hand-Crafted &amp; Ink" data-title="Ukiyo-e &amp; Contour Flat" data-best="Narrative murals, packaging, storytelling" data-tools="Brush Pen, Sumi Ink, Mineral Washes" data-desc="Inspired by Japanese woodblock prints—pairing calligraphic contour outlines with serene flat color planes and stylized natural waves.">
+      <div class="art-stage" style="background:#F4EFE6;">
+        <span class="era-tag">Woodblock</span>
+        <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="155" cy="58" r="24" fill="#E85D3F"/>
+          <!-- Stylized Wave -->
+          <path d="M25 135 Q 75 75, 135 110 T 215 95 L 215 160 L 25 160 Z" fill="#2A6F97" stroke="#161513" stroke-width="2.5"/>
+          <path d="M25 150 Q 95 115, 165 140 T 215 130 L 215 160 L 25 160 Z" fill="#1B4965" stroke="#161513" stroke-width="2"/>
+          <path d="M85 95 C 95 82, 112 85, 110 98" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="badge" style="color:var(--accent-4);">12 / Hand-Crafted &amp; Ink</span>
+          <h3>Ukiyo-e Contour</h3>
+          <p>Calligraphic ink outlines paired with tranquil flat mineral color washes.</p>
+        </div>
+        <div class="meta-tags">
+          <span>Contour</span><span>Storytelling</span><span>Mineral Palette</span>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Modal Lightbox -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal">Close &#10005;</button>
+      <div class="modal-preview" id="modalPreview"></div>
+      <span class="badge" id="modalBadge" style="color:var(--accent-1);">Style Note</span>
+      <h3 id="modalTitle">Style Title</h3>
+      <p id="modalDesc">Detailed breakdown of the selected graphic and illustration style.</p>
+      <div class="spec-grid">
+        <div>
+          <strong>Best Used For</strong>
+          <span id="modalBest">Brand &amp; Editorial</span>
+        </div>
+        <div>
+          <strong>Common Tools</strong>
+          <span id="modalTools">Illustrator, Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>Form &amp; Folio</strong> &mdash; 12-Style Graphics &amp; Illustration Atlas</div>
+    <div>Self-Contained HTML, CSS Grid &amp; Inline SVG</div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('searchInput');
+    let activeFilter = 'all';
+
+    function filterCards() {
+      const term = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const text = (card.dataset.title + ' ' + card.dataset.desc + ' ' + card.innerText).toLowerCase();
+        const matchesSearch = !term || text.includes(term);
+        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCards);
+
+    // Modal Lightbox
+    const modal = document.getElementById('modal');
+    const modalPreview = document.getElementById('modalPreview');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalBest = document.getElementById('modalBest');
+    const modalTools = document.getElementById('modalTools');
+    const closeModal = document.getElementById('closeModal');
+
+    function openCardModal(card) {
+      const stage = card.querySelector('.art-stage');
+      const svg = stage.querySelector('svg').cloneNode(true);
+      modalPreview.style.background = stage.style.background;
+      modalPreview.innerHTML = '';
+      modalPreview.appendChild(svg);
+
+      modalBadge.innerHTML = card.dataset.badge;
+      modalTitle.innerHTML = card.dataset.title;
+      modalDesc.innerHTML = card.dataset.desc;
+      modalBest.innerHTML = card.dataset.best;
+      modalTools.innerHTML = card.dataset.tools;
+      modal.classList.add('open');
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => openCardModal(card));
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.innerHTML = isDark ? '&#9788; Light Mode' : '&#9789; Dark Mode';
+    });
+
+    // Surprise Me Button
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const visibleCards = Array.from(cards).filter(c => !c.classList.contains('hidden'));
+      const pool = visibleCards.length ? visibleCards : Array.from(cards);
+      const randomCard = pool[Math.floor(Math.random() * pool.length)];
+      openCardModal(randomCard);
+    });
+  </script>
+<a href="./" aria-label="Back to the index" style="position:fixed;left:12px;bottom:12px;z-index:99;font:22px serif;color:#8a8a8a;text-decoration:none">←</a>
+</body>
+</html>
